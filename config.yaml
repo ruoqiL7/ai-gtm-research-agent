@@ -1,0 +1,55 @@
+# Marketplace Lead Agent configuration. Edit freely; no secrets go in this file.
+
+limits:
+  max_brands_per_search: 30        # hard cap, even if the request asks for more
+  max_contacts_per_brand: 3
+  default_result_count: 10
+  confirm_before_enrichment: true  # Claude Code must stop and ask before spending Clay credits
+
+# Provider email statuses (lower-case) and how we read them.
+provider_email_status:
+  verified: [verified, valid, deliverable, safe]
+  invalid: [invalid, undeliverable, bounced, bounce]
+  # anything else (catch-all, risky, unknown, empty) is treated as unverified
+
+# Personal mailbox domains: these are private contact details, so they are dropped.
+personal_email_domains: [gmail.com, yahoo.com, hotmail.com, outlook.com, icloud.com, aol.com,
+                         qq.com, 163.com, 126.com, proton.me, protonmail.com, live.com, msn.com]
+
+# Role-based mailboxes: fine as a company channel, flagged if attached to a named person.
+role_mailbox_prefixes: [info, sales, contact, hello, support, admin, partnerships, partner,
+                        wholesale, distribution, bd, bizdev, marketplace, business, team]
+
+# Title relevance. A title gets the first tier whose pattern matches (regex, case-insensitive).
+# Titles matching `exclude` are never relevant (e.g. "Software Engineer, Marketplace").
+titles:
+  exclude:
+    - '\b(engineer|engineering|developer|designer|scientist|recruit\w*|talent|hr\b|human resources|legal|counsel|accountant|accounting|intern)\b'
+  tiers:
+    1:
+      department: E-commerce / Marketplace
+      patterns:
+        - '\b(head|director|vp|vice president|chief|lead|gm|general manager)\b.*\b(e-?commerce|ecom|digital commerce|marketplaces?|amazon|online sales|d2c|dtc)\b'
+        - '\b(e-?commerce|ecom|marketplaces?|online sales)\b.*\b(head|director|vp|lead)\b'
+        - '\bmarketplaces? manager\b'
+    2:
+      department: E-commerce / BD / Channel
+      patterns:
+        - '\b(e-?commerce|ecom|marketplaces?|online sales|amazon)\b.*\b(manager|specialist|lead)\b'
+        - '\bbusiness development\b'
+        - '\bbiz ?dev\b'
+        - '\bbd\b'
+        - '\b(director|head|vp|vice president|svp|chief|manager|lead)\b.*\bsales\b'
+        - '\bsales\b.*\b(director|head|vp|vice president|manager|lead)\b'
+        - '\b(cso|cro)\b'
+        - '\bpartnerships?\b'
+        - '\bchannel (sales|partner|account)'
+        - '\b(key|national|strategic) accounts?\b'
+        - '\bretail (sales|partnerships?|accounts?)\b'
+    3:
+      department: Executive
+      patterns:
+        - '\b(co-?founder|founder)\b'
+        - '\b(ceo|chief executive)\b'
+        - '\bpresident\b'
+        - '\b(owner|managing director|general manager|coo|chief operating)\b'

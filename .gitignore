@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Run data: contains real contact details, never commit
+output/*
+!output/.gitkeep
+research/*
+!research/.gitkeep
+*.xlsx
+*.csv
+!tests/fixtures/*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
